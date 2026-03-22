@@ -21,5 +21,23 @@ services:
       RABBITMQ_DEFAULT_USER: guest
       RABBITMQ_DEFAULT_PASS: guest
 
+  booking-service:
+    build: .
+    container_name: booking-service
+    depends_on:
+      - postgres
+      - rabbitmq
+    environment:
+      SERVER_PORT: 8082
+      DB_URL: jdbc:postgresql://postgres:5432/booking_db
+      DB_USER: booking_user
+      DB_PASSWORD: booking_pass
+      RABBIT_HOST: rabbitmq
+      RABBIT_PORT: 5672
+      RABBIT_USER: guest
+      RABBIT_PASSWORD: guest
+    ports:
+      - "8082:8082"
+
 volumes:
   booking_pgdata:
